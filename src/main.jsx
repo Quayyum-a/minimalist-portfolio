@@ -100,7 +100,7 @@ function App() {
         <button className="wordmark" onClick={() => goTo('intro')} aria-label="Back to introduction">
           <span className="wordmark-mark">Q</span><span>QUAYYUM ARIYO</span>
         </button>
-        <div className="header-status"><span className="status-dot" /> Lagos / available for meaningful work</div>
+        <div className="header-status"><span className="status-dot" /> Lagos / remote / building useful things</div>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="chapter-nav">
           <span>{menuOpen ? 'Close' : 'Index'}</span><span className="menu-lines" aria-hidden="true"><i /><i /></span>
         </button>
