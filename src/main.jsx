@@ -20,10 +20,10 @@ const capabilities = [
 ];
 
 const projects = [
-  { number: 'A / 04', name: 'PAPYR', type: 'Product concept', copy: 'A handwriting-first digital ledger for small businesses, designed around offline-first workflows and accessible business record-keeping.', tags: ['offline-first', 'mobile', 'product thinking'], meta: 'Currently building' },
-  { number: 'B / 04', name: 'SPLITCORE', type: 'Product concept', copy: 'Financial infrastructure for entertainment payments in Nigeria, starting with QR-code digital tipping for nightlife.', tags: ['payments', 'QR', 'systems'], meta: 'Backend deployed / not launched' },
-  { number: 'C / 04', name: 'URBANFIX', type: 'Platform concept', copy: 'A service and repair platform, in the making, focused on improving trust and transparency in electronics repair.', tags: ['marketplace', 'trust', 'service design'], meta: 'In the making' },
-  { number: 'D / 04', name: 'HARBORLINE', type: 'Company / practice', copy: 'The technology company founded by Quayyum, exploring software engineering, AI solutions and white-label engineering capacity.', tags: ['founder', 'software', 'AI'], meta: 'Active practice' },
+  { number: 'A / 04', name: 'PAPYR', type: 'Product concept', copy: 'A handwriting-first digital ledger for small businesses, designed around offline-first workflows and accessible business record-keeping.', tags: ['offline-first', 'mobile', 'product thinking'], meta: 'Currently building', problem: 'Small businesses need records that match the way work actually happens.', approach: 'Turn handwriting into reviewable, correctable structured data with offline-first persistence.', technology: 'Mobile product thinking / offline workflows / recognition systems', outcome: 'An evolving product being built in public.' },
+  { number: 'B / 04', name: 'SPLITCORE', type: 'Product concept', copy: 'Financial infrastructure for entertainment payments in Nigeria, starting with QR-code digital tipping for nightlife.', tags: ['payments', 'QR', 'systems'], meta: 'Backend deployed / not launched', problem: 'Tipping and shared payouts are difficult to collect and distribute clearly.', approach: 'Model venues, entertainers, QR codes, payments and payouts as one dependable domain.', technology: 'NestJS / PostgreSQL / Prisma / Redis / BullMQ / Paystack', outcome: 'Core backend and domain model built and deployed; not yet publicly launched.' },
+  { number: 'C / 04', name: 'URBANFIX', type: 'Platform concept', copy: 'A service and repair platform, in the making, focused on improving trust and transparency in electronics repair.', tags: ['marketplace', 'trust', 'service design'], meta: 'In the making', problem: 'Repair customers need more confidence in service quality, pricing and progress.', approach: 'Make the repair journey easier to understand for both customers and technicians.', technology: 'Marketplace flows / service design / product engineering', outcome: 'A platform concept in the making.' },
+  { number: 'D / 04', name: 'HARBORLINE', type: 'Company / practice', copy: 'The technology company founded by Quayyum, exploring software engineering, AI solutions and white-label engineering capacity.', tags: ['founder', 'software', 'AI'], meta: 'Active practice', problem: 'Teams need thoughtful engineering capacity without losing product context.', approach: 'Combine software engineering, AI solutions and product thinking around meaningful problems.', technology: 'Software systems / AI integrations / delivery workflows', outcome: 'Founder-led practice; current claims intentionally kept broad.' },
 ];
 
 const experiments = [
@@ -36,6 +36,10 @@ function App() {
   const [active, setActive] = useState('intro');
   const [menuOpen, setMenuOpen] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [opening, setOpening] = useState(true);
+  const [flippedProject, setFlippedProject] = useState(null);
+  const [pointer, setPointer] = useState({ spotX: 50, spotY: 50, followX: 0, followY: 0 });
+  const [ripples, setRipples] = useState([]);
   const sectionRefs = useRef({});
 
   useEffect(() => {
@@ -61,14 +65,37 @@ function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (reduced) { setOpening(false); return undefined; }
+    const timer = window.setTimeout(() => setOpening(false), 820);
+    return () => window.clearTimeout(timer);
+  }, [reduced]);
+
   const goTo = (id) => {
     sectionRefs.current[id]?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
     setMenuOpen(false);
   };
 
+  const trackHero = (event) => {
+    if (reduced) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const spotX = ((event.clientX - rect.left) / rect.width) * 100;
+    const spotY = ((event.clientY - rect.top) / rect.height) * 100;
+    setPointer({ spotX, spotY, followX: spotX - 50, followY: spotY - 50 });
+  };
+
+  const addRipple = (event) => {
+    if (reduced) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const id = Date.now() + Math.random();
+    setRipples((current) => [...current.slice(-3), { id, left: event.clientX - rect.left, top: event.clientY - rect.top }]);
+    window.setTimeout(() => setRipples((current) => current.filter((ripple) => ripple.id !== id)), 850);
+  };
+
   return (
-    <div className={`site-shell ${reduced ? 'reduced-motion' : ''}`}>
+    <div className={`site-shell ${reduced ? 'reduced-motion' : ''}`} data-active={active} style={{ '--spot-x': `${pointer.spotX}%`, '--spot-y': `${pointer.spotY}%` }}>
       <div className="grain" aria-hidden="true" />
+      <ShatterIntro open={opening} reduced={reduced} onSkip={() => setOpening(false)} />
       <header className="site-header">
         <button className="wordmark" onClick={() => goTo('intro')} aria-label="Back to introduction">
           <span className="wordmark-mark">Q</span><span>QUAYYUM ARIYO</span>
@@ -90,10 +117,12 @@ function App() {
       </nav>
 
       <main>
-        <section id="intro" className="hero section-pad" ref={(el) => { sectionRefs.current.intro = el; }}>
+        <section id="intro" className="hero section-pad flashlight-host" ref={(el) => { sectionRefs.current.intro = el; }} onPointerMove={trackHero} onPointerDown={addRipple}>
+          <div className="flashlight-beam" aria-hidden="true" />
+          {ripples.map((ripple) => <span className="pond-ripple" key={ripple.id} style={{ left: ripple.left, top: ripple.top }} aria-hidden="true" />)}
           <div className="hero-copy">
             <p className="eyebrow hero-eyebrow"><span>01</span><i aria-hidden="true" /> Software engineer / founder / creative technologist</p>
-            <h1>I build things<br /><em>at the intersection</em><br />of software, AI <span className="amp">&amp;</span> ideas.</h1>
+            <h1 className="follow-text" style={{ transform: reduced ? 'none' : `translate3d(${pointer.followX * 0.035}px, ${pointer.followY * 0.035}px, 0)` }}>I build things<br /><em>at the intersection</em><br />of software, AI <span className="amp">&amp;</span> ideas.</h1>
             <p className="hero-lede">I'm Quayyum Ariyo — a software engineer and founder exploring how technology can solve real problems and create new possibilities.</p>
             <div className="hero-actions">
               <button className="button button-primary" onClick={() => goTo('builder')}>Explore the work <span>↘</span></button>
@@ -119,9 +148,11 @@ function App() {
         <section id="builder" className="chapter builder section-pad" ref={(el) => { sectionRefs.current.builder = el; }}>
           <ChapterIntro number="03" label="The builder" title={<>Products are<br /><em>proof of thought.</em></>} copy="A selection of product ideas and company work. Each is labelled honestly: what it is, where it stands and what it is trying to make better." />
           <div className="project-stack">
-            {projects.map((project, index) => <article className="project-card" key={project.name}>
-              <div className="project-visual"><span className={`project-orb orb-${index + 1}`} /><span className="project-index">{project.number}</span><span className="project-status">{project.meta}</span></div>
-              <div className="project-info"><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p>{project.copy}</p><div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><button className="project-detail" onClick={() => goTo('contact')} aria-label={`Discuss ${project.name}`}>Discuss this direction <span>↗</span></button></div>
+            {projects.map((project, index) => <article className={`project-card ${flippedProject === project.name ? 'is-flipped' : ''}`} key={project.name}>
+              <div className="project-card-inner">
+                <div className="project-card-face project-card-front"><div className="project-visual"><span className={`project-orb orb-${index + 1}`} /><span className="project-index">{project.number}</span><span className="project-status">{project.meta}</span></div><div className="project-info"><p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p>{project.copy}</p><div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><button className="project-detail" onClick={() => setFlippedProject(project.name)} aria-expanded={flippedProject === project.name} aria-label={`Open ${project.name} case study`}>Open story <span>↗</span></button></div></div>
+                <div className="project-card-face project-card-back"><div className="project-back-head"><span>{project.number} / story</span><button className="story-close" onClick={() => setFlippedProject(null)} aria-label={`Close ${project.name} story`}>Close ×</button></div><div className="story-block"><span>Problem</span><p>{project.problem}</p></div><div className="story-block"><span>Approach</span><p>{project.approach}</p></div><div className="story-block"><span>Technology</span><p>{project.technology}</p></div><div className="story-block"><span>Outcome / status</span><p>{project.outcome}</p></div><button className="project-detail" onClick={() => goTo('contact')}>Discuss this direction <span>↗</span></button></div>
+              </div>
             </article>)}
           </div>
         </section>
@@ -149,6 +180,11 @@ function App() {
       <div className="side-rail" aria-hidden="true"><span>QUAYYUM ARIYO — SOFTWARE / AI / IDEAS</span></div>
     </div>
   );
+}
+
+function ShatterIntro({ open, reduced, onSkip }) {
+  if (!open) return null;
+  return <div className={`shatter-intro ${reduced ? 'is-reduced' : ''}`} role="dialog" aria-label="Opening transition" aria-modal="false"><div className="shatter-field" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div><div className="shatter-copy"><span>QUAYYUM ARIYO</span><strong>Software / AI / ideas</strong></div><button className="shatter-skip" onClick={onSkip}>Skip intro <span>↘</span></button></div>;
 }
 
 function ChapterIntro({ number, label, title, copy }) {
