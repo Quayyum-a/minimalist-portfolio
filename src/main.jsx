@@ -71,7 +71,7 @@ function App() {
       <div className="grain" aria-hidden="true" />
       <header className="site-header">
         <button className="wordmark" onClick={() => goTo('intro')} aria-label="Back to introduction">
-          <span className="wordmark-mark">Q</span><span>QUAYYUM<span className="muted">.WTF</span></span>
+          <span className="wordmark-mark">Q</span><span>QUAYYUM ARIYO</span>
         </button>
         <div className="header-status"><span className="status-dot" /> Lagos / available for meaningful work</div>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="chapter-nav">
@@ -92,7 +92,7 @@ function App() {
       <main>
         <section id="intro" className="hero section-pad" ref={(el) => { sectionRefs.current.intro = el; }}>
           <div className="hero-copy">
-            <p className="eyebrow"><span>01</span> Software engineer / founder / creative technologist</p>
+            <p className="eyebrow hero-eyebrow"><span>01</span><i aria-hidden="true" /> Software engineer / founder / creative technologist</p>
             <h1>I build things<br /><em>at the intersection</em><br />of software, AI <span className="amp">&amp;</span> ideas.</h1>
             <p className="hero-lede">I'm Quayyum Ariyo — a software engineer and founder exploring how technology can solve real problems and create new possibilities.</p>
             <div className="hero-actions">
