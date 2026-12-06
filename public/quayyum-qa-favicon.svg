@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">QA monogram</title>
+  <desc id="desc">An elegant gold QA monogram on a dark rounded square.</desc>
+  <defs>
+    <radialGradient id="bg" cx="34%" cy="20%" r="100%">
+      <stop offset="0" stop-color="#27231d"/>
+      <stop offset="0.58" stop-color="#12110f"/>
+      <stop offset="1" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="18%" y1="10%" x2="86%" y2="92%">
+      <stop offset="0" stop-color="#f1ddb4"/>
+      <stop offset="0.5" stop-color="#c6a875"/>
+      <stop offset="1" stop-color="#8f6a3e"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".42"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="46" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity=".8"/>
+  <circle cx="64" cy="64" r="40" fill="none" stroke="#eae7df" stroke-width=".7" opacity=".12"/>
+  <path d="M24 35.5h20M84 92.5h20" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
+  <text x="64" y="78" text-anchor="middle" fill="#f2eee5" font-family="Georgia, 'Times New Roman', serif" font-size="43" font-weight="600" letter-spacing="-5" filter="url(#shadow)">QA</text>
+  <path d="M48 88h32" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>
+</svg>
